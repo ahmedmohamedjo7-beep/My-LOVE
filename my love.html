@@ -1,0 +1,627 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>For the Love of My Life</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Dancing+Script:wght@600;700&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --rose:       #e8436a;
+      --blush:      #f2799a;
+      --petal:      #fce4ec;
+      --deep-rose:  #b5294e;
+      --cream:      #fff5f7;
+      --gold:       #c8966b;
+      --text-dark:  #2a1018;
+      --text-mid:   #6b2e40;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Cormorant Garamond', serif;
+      background: var(--cream);
+      color: var(--text-dark);
+      overflow-x: hidden;
+    }
+
+    /* ── PETALS CANVAS ── */
+    #petals-canvas {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      justify-content: center;
+      gap: 2rem;
+      padding: 1.2rem 2rem;
+      background: rgba(255,245,247,0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(232,67,106,0.15);
+    }
+
+    nav a {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 0.95rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--text-mid);
+      text-decoration: none;
+      transition: color 0.3s;
+    }
+    nav a:hover { color: var(--rose); }
+
+    /* ── HERO ── */
+    #hero {
+      position: relative;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 6rem 2rem 4rem;
+      overflow: hidden;
+      z-index: 1;
+    }
+
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse at 50% 40%, #fce4ec 0%, #fff5f7 70%);
+      z-index: -1;
+    }
+
+    .hero-name {
+      font-family: 'Dancing Script', cursive;
+      font-size: clamp(4rem, 12vw, 9rem);
+      background: linear-gradient(135deg, var(--rose) 0%, var(--deep-rose) 50%, var(--blush) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      line-height: 1;
+      animation: fadeSlideUp 1.2s ease both;
+    }
+
+    .hero-sub {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-size: clamp(1.1rem, 3vw, 1.6rem);
+      color: var(--text-mid);
+      margin-top: 1.2rem;
+      letter-spacing: 0.05em;
+      animation: fadeSlideUp 1.4s ease both;
+    }
+
+    .hero-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 300;
+      font-size: clamp(0.8rem, 2vw, 1rem);
+      letter-spacing: 0.35em;
+      text-transform: uppercase;
+      color: var(--rose);
+      margin-top: 2rem;
+      animation: fadeSlideUp 1.6s ease both;
+    }
+
+    .heart-divider {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin: 2rem auto;
+      animation: fadeSlideUp 1.8s ease both;
+    }
+    .heart-divider span { color: var(--rose); font-size: 1.4rem; animation: heartbeat 2s ease-in-out infinite; }
+    .heart-divider::before, .heart-divider::after {
+      content: '';
+      display: block;
+      width: 80px;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--rose));
+    }
+    .heart-divider::after { background: linear-gradient(90deg, var(--rose), transparent); }
+
+    @keyframes heartbeat {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.25); }
+    }
+
+    @keyframes fadeSlideUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ── SECTION BASE ── */
+    section {
+      position: relative;
+      z-index: 1;
+      padding: 6rem 2rem;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    .section-label {
+      font-size: 0.75rem;
+      letter-spacing: 0.4em;
+      text-transform: uppercase;
+      color: var(--rose);
+      margin-bottom: 1rem;
+    }
+
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.8rem, 5vw, 3rem);
+      color: var(--text-dark);
+      margin-bottom: 2rem;
+      line-height: 1.2;
+    }
+
+    /* ── STORY ── */
+    #story .story-text {
+      font-size: 1.25rem;
+      line-height: 2;
+      color: var(--text-mid);
+      font-style: italic;
+      text-align: center;
+      max-width: 650px;
+      margin: 0 auto;
+    }
+
+    /* ── TIMELINE ── */
+    #timeline {
+      background: linear-gradient(180deg, var(--cream) 0%, #fce4ec 50%, var(--cream) 100%);
+      max-width: 100%;
+      padding: 6rem 2rem;
+    }
+    #timeline .inner { max-width: 700px; margin: 0 auto; text-align: center; }
+
+    .timeline-track {
+      position: relative;
+      margin-top: 3rem;
+      padding: 0 1rem;
+    }
+    .timeline-track::before {
+      content: '';
+      position: absolute;
+      left: 50%;
+      top: 0; bottom: 0;
+      width: 2px;
+      background: linear-gradient(180deg, transparent, var(--rose), transparent);
+      transform: translateX(-50%);
+    }
+
+    .tl-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 2rem;
+      margin-bottom: 3rem;
+      position: relative;
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+    .tl-item.visible { opacity: 1; transform: translateY(0); }
+
+    .tl-item:nth-child(odd) { flex-direction: row-reverse; text-align: right; }
+    .tl-item:nth-child(even) { text-align: left; }
+
+    .tl-dot {
+      flex-shrink: 0;
+      width: 14px; height: 14px;
+      border-radius: 50%;
+      background: var(--rose);
+      border: 3px solid var(--petal);
+      box-shadow: 0 0 0 4px var(--rose);
+      margin-top: 0.4rem;
+      position: relative;
+      z-index: 2;
+    }
+
+    .tl-content { flex: 1; }
+    .tl-date {
+      font-size: 0.8rem;
+      letter-spacing: 0.2em;
+      color: var(--rose);
+      text-transform: uppercase;
+      margin-bottom: 0.3rem;
+    }
+    .tl-title-text {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.2rem;
+      color: var(--text-dark);
+      margin-bottom: 0.4rem;
+    }
+    .tl-desc {
+      font-size: 1rem;
+      color: var(--text-mid);
+      line-height: 1.7;
+    }
+
+    /* ── MESSAGE ── */
+    #message { text-align: center; }
+
+    .message-card {
+      background: linear-gradient(135deg, #fff0f3, #fce4ec);
+      border: 1px solid rgba(232,67,106,0.2);
+      border-radius: 2px;
+      padding: 3rem 2.5rem;
+      max-width: 620px;
+      margin: 0 auto;
+      position: relative;
+      overflow: hidden;
+    }
+    .message-card::before {
+      content: '❝';
+      font-family: 'Playfair Display', serif;
+      font-size: 8rem;
+      color: rgba(232,67,106,0.08);
+      position: absolute;
+      top: -1rem; left: 1rem;
+      line-height: 1;
+    }
+
+    .message-text {
+      font-family: 'Dancing Script', cursive;
+      font-size: clamp(1.3rem, 3.5vw, 1.8rem);
+      color: var(--text-dark);
+      line-height: 1.9;
+      position: relative;
+      z-index: 1;
+    }
+
+    .message-sign {
+      margin-top: 2rem;
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      color: var(--rose);
+      font-size: 1.1rem;
+      letter-spacing: 0.05em;
+    }
+
+    /* ── TIMER ── */
+    #timer-section {
+      background: linear-gradient(135deg, var(--rose) 0%, var(--deep-rose) 100%);
+      max-width: 100%;
+      padding: 6rem 2rem;
+      text-align: center;
+      color: white;
+    }
+    #timer-section .inner { max-width: 800px; margin: 0 auto; }
+
+    #timer-section .section-label { color: rgba(255,255,255,0.6); }
+    #timer-section .section-title { color: white; margin-bottom: 3rem; }
+
+    .timer-grid {
+      display: flex;
+      justify-content: center;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+    }
+
+    .timer-box {
+      background: rgba(255,255,255,0.12);
+      border: 1px solid rgba(255,255,255,0.2);
+      backdrop-filter: blur(10px);
+      border-radius: 4px;
+      padding: 2rem 1.5rem;
+      min-width: 110px;
+      text-align: center;
+    }
+
+    .timer-num {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.5rem, 6vw, 4rem);
+      font-weight: 700;
+      color: white;
+      line-height: 1;
+      display: block;
+    }
+
+    .timer-label {
+      font-size: 0.75rem;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.65);
+      margin-top: 0.6rem;
+      display: block;
+    }
+
+    .timer-since {
+      margin-top: 2.5rem;
+      font-size: 1rem;
+      color: rgba(255,255,255,0.7);
+      letter-spacing: 0.1em;
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      text-align: center;
+      padding: 3rem 2rem;
+      font-size: 0.9rem;
+      color: var(--text-mid);
+      border-top: 1px solid rgba(232,67,106,0.12);
+      position: relative;
+      z-index: 1;
+    }
+    footer span { color: var(--rose); }
+
+    /* ── SCROLL REVEAL ── */
+    .reveal {
+      opacity: 0;
+      transform: translateY(25px);
+      transition: opacity 0.8s ease, transform 0.8s ease;
+    }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    @media (max-width: 600px) {
+      .timeline-track::before { left: 20px; }
+      .tl-item, .tl-item:nth-child(odd) {
+        flex-direction: row !important;
+        text-align: left !important;
+      }
+      .tl-dot { margin-left: 6px; }
+      nav { gap: 1rem; }
+      nav a { font-size: 0.75rem; letter-spacing: 0.05em; }
+    }
+  </style>
+</head>
+<body>
+
+<canvas id="petals-canvas"></canvas>
+
+<nav>
+  <a href="#hero">Home</a>
+  <a href="#story">Our Story</a>
+  <a href="#timeline">Memories</a>
+  <a href="#message">Letter</a>
+  <a href="#timer-section">Timer</a>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <p class="hero-title">For the Love of My Life</p>
+  <h1 class="hero-name">بسملة</h1>
+  <p class="hero-sub">The one who changed everything ♡</p>
+  <div class="heart-divider"><span>♥</span></div>
+</section>
+
+<!-- STORY -->
+<section id="story">
+  <p class="section-label reveal">Our Story</p>
+  <h2 class="section-title reveal">كيف بدأت الحكاية</h2>
+  <p class="story-text reveal">
+    في لحظة ما، وسط كل ضوضاء الحياة، ظهرتِ أنتِ.<br/>
+    لم يكن مخططاً، لم يكن متوقعاً —<br/>
+    لكنك كنتِ أجمل ما حدث لي على الإطلاق.<br/>
+    بسملة، أنتِ ليست مجرد اسم، أنتِ قصيدة كاملة.
+  </p>
+</section>
+
+<!-- TIMELINE -->
+<div id="timeline">
+  <div class="inner">
+    <p class="section-label reveal">Memories</p>
+    <h2 class="section-title reveal">لحظاتنا الجميلة</h2>
+
+    <div class="timeline-track">
+
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <div class="tl-content">
+          <p class="tl-date">أكتوبر 2025</p>
+          <p class="tl-title-text">البداية ✨</p>
+          <p class="tl-desc">اليوم الذي قرر فيه قلبي أنك أنتِ.</p>
+        </div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <div class="tl-content">
+          <p class="tl-date">ذكرى</p>
+          <p class="tl-title-text">أول ابتسامة 😊</p>
+          <p class="tl-desc">ابتسمتِ وعرفت وقتها أنني لن أنسى هذه اللحظة.</p>
+        </div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <div class="tl-content">
+          <p class="tl-date">كل يوم</p>
+          <p class="tl-title-text">تفاصيل صغيرة 🌸</p>
+          <p class="tl-desc">كل لحظة معكِ تصبح ذكرى لا تُنسى.</p>
+        </div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <div class="tl-content">
+          <p class="tl-date">الحاضر</p>
+          <p class="tl-title-text">وما زلنا نكتب ❤️</p>
+          <p class="tl-desc">القصة لم تنتهِ بعد — بل نحن في أجمل فصولها.</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- MESSAGE -->
+<section id="message">
+  <p class="section-label reveal">A Letter</p>
+  <h2 class="section-title reveal">رسالة إليكِ</h2>
+  <div class="message-card reveal">
+    <p class="message-text">
+      يا بسملة،<br/><br/>
+      في كل يوم يمر، أشكر الله على أنك موجودة في حياتي.<br/>
+      أنتِ الهدوء وسط الفوضى،<br/>
+      والنور في أحلك اللحظات.<br/>
+      لا أعرف كيف كنت أعيش قبلكِ —<br/>
+      ولا أريد أن أعرف.<br/><br/>
+      أنتِ حياتي كلها. 🌹
+    </p>
+    <p class="message-sign">— بكل قلبي، أحمد</p>
+  </div>
+</section>
+
+<!-- TIMER -->
+<div id="timer-section">
+  <div class="inner">
+    <p class="section-label">Since Day One</p>
+    <h2 class="section-title">كم مرّ من وقت؟</h2>
+    <div class="timer-grid">
+      <div class="timer-box">
+        <span class="timer-num" id="t-years">0</span>
+        <span class="timer-label">سنة</span>
+      </div>
+      <div class="timer-box">
+        <span class="timer-num" id="t-months">0</span>
+        <span class="timer-label">شهر</span>
+      </div>
+      <div class="timer-box">
+        <span class="timer-num" id="t-days">0</span>
+        <span class="timer-label">يوم</span>
+      </div>
+      <div class="timer-box">
+        <span class="timer-num" id="t-hours">0</span>
+        <span class="timer-label">ساعة</span>
+      </div>
+      <div class="timer-box">
+        <span class="timer-num" id="t-mins">0</span>
+        <span class="timer-label">دقيقة</span>
+      </div>
+      <div class="timer-box">
+        <span class="timer-num" id="t-secs">0</span>
+        <span class="timer-label">ثانية</span>
+      </div>
+    </div>
+    <p class="timer-since">منذ 29 / 10 / 2025 ♥</p>
+  </div>
+</div>
+
+<footer>
+  Made with <span>♥</span> for بسملة — the love of my life
+</footer>
+
+<script>
+  /* ─── FALLING PETALS ─── */
+  const canvas = document.getElementById('petals-canvas');
+  const ctx = canvas.getContext('2d');
+  let petals = [];
+
+  function resize() {
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+  }
+  resize();
+  window.addEventListener('resize', resize);
+
+  const colors = ['#e8436a','#f2799a','#fce4ec','#b5294e','#f9a8bf'];
+
+  function spawnPetal() {
+    return {
+      x: Math.random() * canvas.width,
+      y: -20,
+      r: Math.random() * 8 + 4,
+      color: colors[Math.floor(Math.random() * colors.length)],
+      vx: (Math.random() - 0.5) * 1.2,
+      vy: Math.random() * 1.5 + 0.8,
+      angle: Math.random() * Math.PI * 2,
+      spin: (Math.random() - 0.5) * 0.06,
+      opacity: Math.random() * 0.5 + 0.3
+    };
+  }
+
+  for (let i = 0; i < 30; i++) {
+    const p = spawnPetal();
+    p.y = Math.random() * canvas.height;
+    petals.push(p);
+  }
+
+  function drawHeart(x, y, r, color, opacity) {
+    ctx.save();
+    ctx.globalAlpha = opacity;
+    ctx.fillStyle = color;
+    ctx.translate(x, y);
+    ctx.scale(r / 10, r / 10);
+    ctx.beginPath();
+    ctx.moveTo(0, -5);
+    ctx.bezierCurveTo(5, -10, 12, -4, 0, 5);
+    ctx.bezierCurveTo(-12, -4, -5, -10, 0, -5);
+    ctx.fill();
+    ctx.restore();
+  }
+
+  function animatePetals() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    petals.forEach(p => {
+      p.x += p.vx + Math.sin(p.angle) * 0.4;
+      p.y += p.vy;
+      p.angle += p.spin;
+      drawHeart(p.x, p.y, p.r, p.color, p.opacity);
+      if (p.y > canvas.height + 20) Object.assign(p, spawnPetal());
+    });
+    if (Math.random() < 0.06 && petals.length < 60) petals.push(spawnPetal());
+    requestAnimationFrame(animatePetals);
+  }
+  animatePetals();
+
+  /* ─── COUNTDOWN TIMER ─── */
+  const startDate = new Date('2025-10-29T00:00:00');
+
+  function updateTimer() {
+    const now = new Date();
+    const diff = now - startDate;
+
+    const totalSecs = Math.floor(diff / 1000);
+    const secs   = totalSecs % 60;
+    const totalMins = Math.floor(totalSecs / 60);
+    const mins   = totalMins % 60;
+    const totalHours = Math.floor(totalMins / 60);
+    const hours  = totalHours % 24;
+    const totalDays = Math.floor(totalHours / 24);
+
+    // years and months approximation
+    let y = now.getFullYear() - startDate.getFullYear();
+    let m = now.getMonth() - startDate.getMonth();
+    if (m < 0) { y--; m += 12; }
+    let d = now.getDate() - startDate.getDate();
+    if (d < 0) {
+      m--;
+      if (m < 0) { y--; m += 12; }
+      const prevMonth = new Date(now.getFullYear(), now.getMonth(), 0);
+      d += prevMonth.getDate();
+    }
+
+    document.getElementById('t-years').textContent  = String(y).padStart(2,'0');
+    document.getElementById('t-months').textContent = String(m).padStart(2,'0');
+    document.getElementById('t-days').textContent   = String(d).padStart(2,'0');
+    document.getElementById('t-hours').textContent  = String(hours).padStart(2,'0');
+    document.getElementById('t-mins').textContent   = String(mins).padStart(2,'0');
+    document.getElementById('t-secs').textContent   = String(secs).padStart(2,'0');
+  }
+  updateTimer();
+  setInterval(updateTimer, 1000);
+
+  /* ─── SCROLL REVEAL ─── */
+  const revealEls = document.querySelectorAll('.reveal, .tl-item');
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) { e.target.classList.add('visible'); observer.unobserve(e.target); }
+    });
+  }, { threshold: 0.15 });
+  revealEls.forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
